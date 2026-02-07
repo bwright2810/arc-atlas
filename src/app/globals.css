@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05060c;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-text);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-text), "Space Grotesk", sans-serif;
+  background: radial-gradient(circle at 20% -10%, #f7e6b8 0%, #05060c 45%),
+    linear-gradient(120deg, #04060f 0%, #0d1120 60%, #1a1033 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background: radial-gradient(circle at 80% 20%, rgba(113, 217, 255, 0.25), transparent 45%),
+    radial-gradient(circle at 5% 80%, rgba(255, 171, 64, 0.25), transparent 40%);
+  z-index: -2;
+}
+
+body::after {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 160px 160px;
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.page-shell {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 4rem clamp(1.5rem, 4vw, 3rem) 6rem;
+}
+
+.hero-kicker {
+  font-family: var(--font-display), "Cormorant Garamond", serif;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), "Cormorant Garamond", serif;
+  letter-spacing: -0.015em;
 }

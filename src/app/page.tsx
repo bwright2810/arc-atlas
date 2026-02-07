@@ -1,65 +1,99 @@
 import Image from "next/image";
+import { arcEnemies } from "@/data/enemies";
+import type { ArcEnemy } from "@/data/enemies";
+import { AggressionLegend } from "@/components/AggressionLegend";
+import { SignalMatrix } from "@/components/SignalMatrix";
+import { FieldTimeline } from "@/components/FieldTimeline";
+import { CantinaLog } from "@/components/CantinaLog";
+import { EnemyGallery } from "@/components/EnemyGallery";
+
+const matriarch = arcEnemies.find((enemy) => enemy.id === "matriarch");
+const threatRank: Record<ArcEnemy["threatLevel"], number> = {
+  Moderate: 0,
+  Elevated: 1,
+  Severe: 2,
+  Cataclysmic: 3,
+};
+const orderedEnemies = [...arcEnemies].sort(
+  (a, b) => threatRank[a.threatLevel] - threatRank[b.threatLevel]
+);
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="page-shell space-y-12">
+      <section className="relative overflow-hidden rounded-[40px] border border-white/15 bg-black/40 p-10">
+        <div className="absolute inset-0">
+          <Image
+            src={matriarch?.art ?? "/assets/images/matriarch.webp"}
+            alt="Matriarch canopy"
+            fill
+            sizes="100vw"
+            className="object-cover opacity-25"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
+        </div>
+        <div className="relative z-10 grid gap-10 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="flex flex-col gap-6">
+            <p className="hero-kicker text-amber-200">National Geographic Field Log · 07 Feb 2026</p>
+            <h1 className="text-5xl leading-tight text-white">
+              ARC Field Atlas: Documenting the invasive superorganism overrunning the Rust Belt.
+            </h1>
+            <p className="text-lg text-white/85">
+              Embedded correspondent <strong>Dr. Liora Vass</strong> shadowed Speranza raiders across Acerra Spaceport, Stella
+              Montis ridgelines, Blue Gate wetlands, and the slag shadow of Alcatara Dam. This atlas fuses ethnography,
+              salvaged schematics, and battlefield telemetry to decode ARC ecologies before they silence another settlement.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                {
+                  label: "Survey Biomes",
+                  value: "Acerra · Stella Montis · Blue Gate · Alcatara",
+                },
+                {
+                  label: "Method",
+                  value: "Staged raids + recovered schematics",
+                },
+                {
+                  label: "Field Ethos",
+                  value: "Treat ARC as wildlife with trophic roles",
+                },
+                {
+                  label: "Observer",
+                  value: "Dr. Vass · Speranza Zoological Survey",
+                },
+              ].map((stat) => (
+                <article key={stat.label} className="rounded-[24px] border border-white/20 bg-black/50 p-4">
+                  <p className="text-xs uppercase tracking-[0.4em] text-white/60">{stat.label}</p>
+                  <p className="mt-2 text-sm text-white">{stat.value}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <AggressionLegend />
+        </div>
+      </section>
+
+      <SignalMatrix />
+
+      <section className="space-y-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-[0.4em] text-white/70">Species Profiles</p>
+            <h2 className="text-3xl text-white">ARC Raider Field Cards</h2>
+          </div>
+          <p className="max-w-xl text-sm text-white/80">
+            Threat tiers are ranked by how frequently they convert raids into extraction failures. Cross-reference iconography with
+            the gallery images raiders load into HUD overlays during operations.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <EnemyGallery enemies={orderedEnemies} />
+      </section>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <FieldTimeline />
+        <CantinaLog />
+      </div>
+    </main>
   );
 }
